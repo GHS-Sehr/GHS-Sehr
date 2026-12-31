@@ -6,104 +6,243 @@
 <title>GHS Sehr | Government High School Sehr</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap">
 <style>
-  :root{color-scheme:light}
-  body{margin:0;font-family:system-ui,sans-serif;background:#fdfaf0;color:#1d2a24;line-height:1.6}
-  header{background:#0d4a34;color:#fff;text-align:center;padding:32px 16px;border-bottom:6px solid #d4a73c}
-  header svg{width:180px;height:180px;font-family:Cinzel,Georgia,serif}
-  h1{font-family:Cinzel,Georgia,serif;margin:12px 0 0;font-size:1.7rem}
-  header p{margin:4px 0 0;color:#f1cc6b}
-  nav{background:#093a29;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px}
-  nav a{color:#fff;text-decoration:none;padding:10px 14px}
-  main{max-width:760px;margin:auto;padding:0 16px}
-  section{background:#fff;border:1px solid #e8dfc2;border-radius:10px;padding:8px 20px 14px;margin:20px 0;overflow-wrap:anywhere}
-  h2{font-family:Cinzel,Georgia,serif;color:#0d4a34;border-bottom:3px solid #d4a73c;font-size:1.25rem;padding-bottom:4px}
-  table{width:100%;border-collapse:collapse}
-  td,th{border-bottom:1px solid #e8dfc2;padding:8px 4px;text-align:left}
-  footer{text-align:center;padding:20px;background:#0d4a34;color:#fff}
-  button{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid #0d4a34;background:#fff;color:#0d4a34}
-  button.main{background:#0d4a34;color:#fff}
-  label{display:block;margin:10px 0;font-weight:600}
-  input,textarea{display:block;width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #b9b095;border-radius:6px;background:#fff;color:#1d2a24}
-  .row{border:1px dashed #d4a73c;border-radius:8px;padding:4px 10px 10px;margin:10px 0}
-  .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:16px 0}
+  :root {
+    --green: #0a3d2e;
+    --green-dark: #062820;
+    --gold: #c9a227;
+    --gold-light: #e8c547;
+    --cream: #f8f4e8;
+    --text: #1a2e24;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  header {
+    background: linear-gradient(180deg, var(--green) 0%, var(--green-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 28px 16px 20px;
+    border-bottom: 5px solid var(--gold);
+  }
+
+  header svg {
+    width: 160px;
+    height: 160px;
+  }
+
+  h1 {
+    font-family: Cinzel, Georgia, serif;
+    margin: 10px 0 0;
+    font-size: 1.65rem;
+  }
+
+  header p {
+    margin: 4px 0 0;
+    color: var(--gold-light);
+    font-size: 0.95rem;
+  }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: var(--green-dark);
+    padding: 6px;
+    gap: 4px;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: #e0e0e0;
+    padding: 11px 16px;
+    font: inherit;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.2s;
+  }
+
+  .tab-btn:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+  }
+
+  .tab-btn.active {
+    background: var(--gold);
+    color: var(--green-dark);
+    font-weight: 600;
+  }
+
+  main {
+    max-width: 760px;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+
+  .tab-content {
+    display: none;
+    background: #fff;
+    border: 1px solid #e6dcc0;
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    font-family: Cinzel, Georgia, serif;
+    color: var(--green);
+    border-bottom: 3px solid var(--gold);
+    font-size: 1.3rem;
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  td, th {
+    border-bottom: 1px solid #e8dfc2;
+    padding: 10px 6px;
+    text-align: left;
+  }
+
+  ul { padding-left: 20px; }
+  li { margin: 8px 0; }
+
+  a { color: var(--green); font-weight: 500; }
+
+  footer {
+    text-align: center;
+    padding: 18px;
+    background: var(--green);
+    color: #fff;
+    margin-top: 40px;
+    font-size: 0.95rem;
+  }
 </style>
 </head>
 <body>
+
 <header>
 <svg viewBox="0 0 1000 1000" role="img" aria-label="GHS Sehr school crest">
 <defs>
 <path id="topArc" d="M 115 500 A 385 385 0 0 1 885 500"/>
 <path id="bottomArc" d="M 74 500 A 426 426 0 0 0 926 500"/>
 </defs>
-<circle cx="500" cy="500" r="490" fill="#d4a73c"/>
-<circle cx="500" cy="500" r="476" fill="#0d4a34"/>
-<circle cx="500" cy="500" r="352" fill="#d4a73c"/>
-<circle cx="500" cy="500" r="340" fill="#fdfaf0"/>
+<circle cx="500" cy="500" r="490" fill="#c9a227"/>
+<circle cx="500" cy="500" r="476" fill="#0a3d2e"/>
+<circle cx="500" cy="500" r="352" fill="#c9a227"/>
+<circle cx="500" cy="500" r="340" fill="#f8f4e8"/>
 <text font-size="50" font-weight="700" fill="#fff" letter-spacing="3" text-anchor="middle"><textPath href="#topArc" startOffset="50%">GOVERNMENT HIGH SCHOOL</textPath></text>
-<text font-size="80" font-weight="900" fill="#f1cc6b" letter-spacing="14" text-anchor="middle"><textPath href="#bottomArc" startOffset="50%">SEHR</textPath></text>
-<path d="M97 474L104 492L123 493L108 505L113 524L97 513L81 524L86 505L71 493L90 492ZM903 474L910 492L929 493L914 505L919 524L903 513L887 524L892 505L877 493L896 492Z" fill="#f1cc6b"/>
-<path d="M500 345V230M444 356L403 259M556 356L597 259M397 387L323 312M603 387L677 312M366 435L268 395M634 435L732 395" stroke="#d4a73c" stroke-width="12" stroke-linecap="round"/>
-<path d="M382 500A118 118 0 0 1 618 500Z" fill="#e8b63f"/>
-<path d="M250 520V650C340 625 440 628 500 668C560 628 660 625 750 650V520H730V625C650 610 560 615 500 648C440 615 350 610 270 625V520Z" fill="#0d4a34"/>
-<path d="M500 512C440 472 350 470 270 494V625C350 601 440 605 500 648ZM500 512C560 472 650 470 730 494V625C650 601 560 605 500 648Z" fill="#fff" stroke="#0d4a34" stroke-width="8" stroke-linejoin="round"/>
+<text font-size="80" font-weight="900" fill="#e8c547" letter-spacing="14" text-anchor="middle"><textPath href="#bottomArc" startOffset="50%">SEHR</textPath></text>
+<path d="M97 474L104 492L123 493L108 505L113 524L97 513L81 524L86 505L71 493L90 492ZM903 474L910 492L929 493L914 505L919 524L903 513L887 524L892 505L877 493L896 492Z" fill="#e8c547"/>
+<path d="M500 345V230M444 356L403 259M556 356L597 259M397 387L323 312M603 387L677 312M366 435L268 395M634 435L732 395" stroke="#c9a227" stroke-width="12" stroke-linecap="round"/>
+<path d="M382 500A118 118 0 0 1 618 500Z" fill="#d4a73c"/>
+<path d="M250 520V650C340 625 440 628 500 668C560 628 660 625 750 650V520H730V625C650 610 560 615 500 648C440 615 350 610 270 625V520Z" fill="#0a3d2e"/>
+<path d="M500 512C440 472 350 470 270 494V625C350 601 440 605 500 648ZM500 512C560 472 650 470 730 494V625C650 601 560 605 500 648Z" fill="#fff" stroke="#0a3d2e" stroke-width="8" stroke-linejoin="round"/>
 <path d="M302 520C355 508 420 512 468 534M302 548C355 536 420 540 468 562M302 576C355 564 420 568 468 590M698 520C645 508 580 512 532 534M698 548C645 536 580 540 532 562M698 576C645 564 580 568 532 590" fill="none" stroke="#9a9482" stroke-width="5" stroke-linecap="round"/>
-<path d="M285 682H715L695 710L715 738H285L305 710Z" fill="#0d4a34" stroke="#d4a73c" stroke-width="5"/>
+<path d="M285 682H715L695 710L715 738H285L305 710Z" fill="#0a3d2e" stroke="#c9a227" stroke-width="5"/>
 <text x="500" y="720" font-size="27" font-weight="700" fill="#fff" text-anchor="middle" textLength="348" lengthAdjust="spacingAndGlyphs">KNOWLEDGE IS LIGHT</text>
 </svg>
 <h1>Government High School Sehr</h1>
 <p>Knowledge is Light</p>
 </header>
-<nav><a href="#notices">Notices</a><a href="#about">About</a><a href="#classes">Classes</a><a href="#staff">Staff</a><a href="#study">Study Notes</a><a href="#contact">Contact</a></nav>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="openTab(event, 'notices')">Notices</button>
+  <button class="tab-btn" onclick="openTab(event, 'about')">About</button>
+  <button class="tab-btn" onclick="openTab(event, 'classes')">Classes</button>
+  <button class="tab-btn" onclick="openTab(event, 'staff')">Staff</button>
+  <button class="tab-btn" onclick="openTab(event, 'study')">Study Notes</button>
+  <button class="tab-btn" onclick="openTab(event, 'contact')">Contact</button>
+</div>
+
 <main>
 
-<!-- TO EDIT: change only the words between > and < -->
+  <div id="notices" class="tab-content active">
+    <h2>Notice Board</h2>
+    <ul>
+      <li><strong>01 January 2027:</strong> Welcome 🙂</li>
+    </ul>
+  </div>
 
-<section id="notices">
-<h2>Notice Board</h2>
-<!-- New notice: copy one <li> line and paste it above -->
-<ul>
-<li><strong>01 January 2027:</strong> Welcome &#128578;</li>
-</ul>
-</section>
+  <div id="about" class="tab-content">
+    <h2>About Our School</h2>
+    <p>Government High School Sehr is located in village Sehr, Tehsil Kahuta, District Rawalpindi. The school was established in 1927.</p>
+    <p><strong>Headmaster's message:</strong> Knowledge is power.</p>
+  </div>
 
-<section id="about">
-<h2>About Our School</h2>
-<p>Government High School Sehr is located in village Sehr, Tehsil Kahuta, District Rawalpindi. The school was established in 1927.</p>
-<p><strong>Headmaster's message:</strong> Knowledge is power.</p>
-</section>
+  <div id="classes" class="tab-content">
+    <h2>Classes and Timings</h2>
+    <p><strong>Classes:</strong> ECCE to 10th</p>
+    <p><strong>School timing:</strong> 8:40 to 1:30</p>
+    <p><strong>Admissions:</strong> Admissions are open.</p>
+  </div>
 
-<section id="classes">
-<h2>Classes and Timings</h2>
-<p><strong>Classes:</strong> ECCE to 10th</p>
-<p><strong>School timing:</strong> 8:40 to 1:30</p>
-<p><strong>Admissions:</strong> Admissions are open.</p>
-</section>
+  <div id="staff" class="tab-content">
+    <h2>Our Teachers</h2>
+    <table>
+      <tr><th>Name</th><th>Subject</th></tr>
+      <tr><td>Muhammad Bashir Ahmed</td><td>Headmaster</td></tr>
+    </table>
+  </div>
 
-<section id="staff">
-<h2>Our Teachers</h2>
-<table>
-<tr><th>Name</th><th>Subject</th></tr>
-<!-- New teacher: copy one <tr> line -->
-<tr><td>Muhammad Bashir Ahmed</td><td>Headmaster</td></tr>
-</table>
-</section>
+  <div id="study" class="tab-content">
+    <h2>Study Notes</h2>
+    <ul>
+      <li><a href="math-mock-test-ch11.pdf">Math mock test solution: Mock test Ch 11 (PDF)</a></li>
+    </ul>
+  </div>
 
-<section id="study">
-<h2>Study Notes</h2>
-<!-- New notes: upload the file to GitHub, copy one <li> line, change the file name and title -->
-<ul>
-<li><a href="math-mock-test-ch11.pdf">Math mock test solution: Mock test Ch 11 (PDF)</a></li>
-</ul>
-</section>
-
-<section id="contact">
-<h2>Contact</h2>
-<p><strong>Address:</strong> VPO Sehr, Tehsil Kahuta, District Rawalpindi</p>
-<p><strong>Phone:</strong> +92 336 1509049</p>
-<p><strong>Email:</strong> Bashir.hashmi5@gmail.com</p>
-</section>
+  <div id="contact" class="tab-content">
+    <h2>Contact</h2>
+    <p><strong>Address:</strong> VPO Sehr, Tehsil Kahuta, District Rawalpindi</p>
+    <p><strong>Phone:</strong> +92 336 1509049</p>
+    <p><strong>Email:</strong> Bashir.hashmi5@gmail.com</p>
+  </div>
 
 </main>
+
 <footer>Government High School Sehr</footer>
+
+<script>
+function openTab(evt, tabName) {
+  // Hide all tab contents
+  document.querySelectorAll('.tab-content').forEach(el => {
+    el.classList.remove('active');
+  });
+
+  // Remove active class from all buttons
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  // Show the selected tab and mark button as active
+  document.getElementById(tabName).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+</script>
+
 </body>
 </html>
