@@ -89,8 +89,17 @@ footer{text-align:center;color:#6b6a64;padding:24px}
 <script>
 // ===== ADD NEW NOTES HERE =====
 // Upload the file to GitHub, then copy one line and change it.
-// class: "6" to "10". subject: phy, chem, bio, math, comp, eng, urdu, pak, quran, sci, sst, isl
+// class: "6" to "10". subject: phy, chem, bio, math, comp, eng, urdu, pak, quran, sci, sst, isl, history
 const NOTES = [
+  {class:"6", subject:"comp", title:"Computer Science assessment (English)", file:"6_comp_eng.pdf"},
+  {class:"6", subject:"comp", title:"Computer Science answer key", file:"6_comp_key.pdf"},
+  {class:"6", subject:"comp", title:"Computer Science assessment (Urdu)", file:"6_comp_urdu.pdf"},
+  {class:"6", subject:"history", title:"History assessment (Urdu)", file:"6_history.pdf"},
+  {class:"6", subject:"history", title:"History answer key (Urdu)", file:"6_history_key.pdf"},
+  {class:"6", subject:"isl", title:"Islamiyat assessment (Urdu)", file:"6_islamiat.pdf"},
+  {class:"6", subject:"isl", title:"Islamiyat answer key (Urdu)", file:"6_islamiat_key.pdf"},
+  {class:"6", subject:"sci", title:"Science assessment (Urdu)", file:"6_sci.pdf"},
+  {class:"6", subject:"sci", title:"Science answer key (Urdu)", file:"6_sci_key.pdf"},
   {class:"10", subject:"chem", title:"Chemistry Chapter 14 (English Medium)", file:"10th Class Chemistry Chapter 14 - English Medium.pdf"},
   {class:"10", subject:"chem", title:"Biochemistry short questions", file:"Biochemistry Short Questions (English & Urdu).pdf"},
   {class:"10", subject:"chem", title:"Polymers short questions", file:"Polymers Short Questions — Bilingual Study Guide.pdf"},
@@ -109,10 +118,11 @@ const S = {
  comp:["Computer Science","کمپیوٹر سائنس","&lt;/&gt;","#0b85c4"], eng:["English","انگلش","A","#c92c74"],
  urdu:["Urdu","اردو","✒","#8b39c9"], pak:["Pakistan Studies","مطالعہ پاکستان","⚑","#17803d"],
  quran:["Tarjuma-tul-Quran","ترجمۃ القرآن","📖","#b0850f"], sci:["General Science","سائنس","⚗","#11998e"],
- sst:["Social Studies","معاشرتی علوم","🌍","#17803d"], isl:["Islamiyat","اسلامیات","☪","#b0850f"]
+ sst:["Social Studies","معاشرتی علوم","🌍","#17803d"], isl:["Islamiyat","اسلامیات","☪","#b0850f"],
+ history:["History","تاریخ","🏛","#805b2b"]
 };
 const senior=["phy","chem","bio","math","comp","eng","urdu","pak","quran"];
-const junior=["sci","math","comp","eng","urdu","sst","isl","quran"];
+const junior=["sci","math","comp","eng","urdu","sst","isl","quran","history"];
 const CLASSES={"6":junior,"7":junior,"8":junior,"9":["phy","chem","bio","math","comp","eng","urdu","isl","pak","quran"],"10":senior};
 const count=(c,s)=>{const n=NOTES.filter(x=>x.class===c&&(!s||x.subject===s)).length;return n+(n===1?" file":" files")};
 const card=(href,color,icon,ur,name,small)=>`<a class="card" href="${href}"><div class="icon" style="background:${color}">${icon}</div><div class="ur" lang="ur" dir="rtl">${ur}</div><b>${name}</b><small>${small}</small></a>`;
