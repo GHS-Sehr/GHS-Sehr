@@ -30,6 +30,8 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 4px;
 .file-title{color:#0d4a34;font-weight:600;text-decoration:none}
 .download{flex:none;padding:8px 14px;border-radius:10px;background:#0d4a34;color:#fff;font-weight:600;text-decoration:none}
 .download:hover,.download:focus-visible{background:#083825}
+.download-white{background:#fff;color:#0d4a34;border:1px solid #0d4a34}
+.download-white:hover,.download-white:focus-visible{background:#f1f5f2}
 footer{text-align:center;color:#6b6a64;padding:24px}
 </style>
 </head>
@@ -109,6 +111,7 @@ const NOTES = [
   {class:"9", subject:"phy", title:"Heat and thermal expansion notes", file:"Heat-Notes.pdf"},
   {class:"10", subject:"bio", title:"Human digestive system solved questions", file:"Human Digestive System - Solved Questions.pdf"},
   {class:"10", subject:"math", title:"Class 10 Math definitions (Urdu Medium)", file:"Math 10th Definitions UM.pdf"},
+  {class:"10", subject:"quran", title:"Tarjama-tul-Quran (Urdu)", file:"10th_Al_Quran-1.pdf", whiteDownload:true},
 ];
 // ===== END OF NOTES =====
 
@@ -139,7 +142,7 @@ function show(){
   } else {
     const list=NOTES.filter(x=>x.class===c&&x.subject===s);
     app.innerHTML=`<div class="crumb"><a href="#">Home</a> › <a href="#${c}">Class ${c}</a> › ${S[s][0]}</div><h1>${S[s][0]}</h1>`+
-      (list.length?list.map(x=>`<div class="file"><a class="file-title" href="${encodeURI(x.file)}">${x.title}</a><a class="download" href="${encodeURI(x.file)}" download>Download</a></div>`).join(""):`<p class="sub">No notes uploaded yet.</p>`);
+      (list.length?list.map(x=>`<div class="file"><a class="file-title" href="${encodeURI(x.file)}">${x.title}</a><a class="download${x.whiteDownload?" download-white":""}" href="${encodeURI(x.file)}" download>Download</a></div>`).join(""):`<p class="sub">No notes uploaded yet.</p>`);
   }
   scrollTo(0,0);
 }
