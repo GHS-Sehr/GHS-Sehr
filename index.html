@@ -166,7 +166,7 @@ async function showExtraUploads(){
       row.className="file";
       const title=document.createElement("a");
       title.className="file-title";
-      title.href=encodeURI(`./${file.name}`);
+      title.href=`./${encodeURIComponent(file.name)}`;
       title.textContent=file.name;
       const download=document.createElement("a");
       download.className="download";
