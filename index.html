@@ -62,8 +62,12 @@ footer{text-align:center;color:#6b6a64;padding:24px}
 <h2>Notice Board</h2>
 <!-- New notice: copy one <li> line and paste it above -->
 <ul>
-<li><strong>01 January 2027:</strong> Welcome &#128578;</li>
+<li><strong><time id="today-date"></time>:</strong> Welcome &#128578;</li>
 </ul>
+</section><section id="extra-uploads" hidden>
+<h2>Newly uploaded study files</h2>
+<div id="extra-uploads-list"></div>
+<p id="extra-uploads-error" hidden>Unable to load newly uploaded files right now. Please try again later.</p>
 </section><section id="about">
 <h2>About Our School</h2>
 <p>Government High School Sehr is located in village Sehr, Tehsil Kahuta, District Rawalpindi. The school was established in 1927.</p>
@@ -90,7 +94,8 @@ footer{text-align:center;color:#6b6a64;padding:24px}
 </div>
 <script>
 // ===== ADD NEW NOTES HERE =====
-// Upload the file to GitHub, then copy one line and change it.
+// Add entries here to place files in the class and subject navigation.
+// Other root-level PDFs are listed automatically on the home page.
 // class: "6" to "10". subject: phy, chem, bio, math, comp, eng, urdu, pak, quran, sci, sst, isl, history
 const NOTES = [
   {class:"6", subject:"comp", title:"Computer Science assessment (English)", file:"6_comp_eng.pdf"},
@@ -130,6 +135,54 @@ const junior=["sci","math","comp","eng","urdu","sst","isl","quran","history"];
 const CLASSES={"6":junior,"7":junior,"8":junior,"9":["phy","chem","bio","math","comp","eng","urdu","isl","pak","quran"],"10":senior};
 const count=(c,s)=>{const n=NOTES.filter(x=>x.class===c&&(!s||x.subject===s)).length;return n+(n===1?" file":" files")};
 const card=(href,color,icon,ur,name,small)=>`<a class="card" href="${href}"><div class="icon" style="background:${color}">${icon}</div><div class="ur" lang="ur" dir="rtl">${ur}</div><b>${name}</b><small>${small}</small></a>`;
+function showTodayDate(){
+  const now=new Date();
+  const date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+  const time=document.getElementById("today-date");
+  time.dateTime=date;
+  time.textContent=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"long",year:"numeric"}).format(now);
+}
+function scheduleTodayDate(){
+  showTodayDate();
+  const now=new Date();
+  const tomorrow=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+  setTimeout(scheduleTodayDate,tomorrow-now);
+}
+async function showExtraUploads(){
+  const section=document.getElementById("extra-uploads");
+  const list=document.getElementById("extra-uploads-list");
+  const error=document.getElementById("extra-uploads-error");
+  try{
+    const response=await fetch("https://api.github.com/repos/GHS-Sehr/GHS-Sehr/contents/");
+    if(!response.ok) throw new Error(`GitHub returned ${response.status}`);
+    const files=await response.json();
+    if(!Array.isArray(files)) throw new Error("Unexpected GitHub response");
+    const known=new Set(NOTES.map(note=>note.file));
+    const uploads=files.filter(file=>file.type==="file"&&/\.pdf$/i.test(file.name)&&!known.has(file.name))
+      .sort((a,b)=>a.name.localeCompare(b.name));
+    if(!uploads.length) return;
+    for(const file of uploads){
+      const row=document.createElement("div");
+      row.className="file";
+      const title=document.createElement("a");
+      title.className="file-title";
+      title.href=encodeURI(`./${file.name}`);
+      title.textContent=file.name;
+      const download=document.createElement("a");
+      download.className="download";
+      download.href=title.href;
+      download.download=file.name;
+      download.textContent="Download";
+      row.append(title,download);
+      list.append(row);
+    }
+    section.hidden=false;
+  }catch(error){
+    console.error("Could not load newly uploaded study files:",error);
+    document.getElementById("extra-uploads-error").hidden=false;
+    section.hidden=false;
+  }
+}
 function show(){
   const [c,s]=location.hash.slice(1).split("-");
   const app=document.getElementById("app"), ok=Object.hasOwn(CLASSES,c);
@@ -147,6 +200,8 @@ function show(){
   }
   scrollTo(0,0);
 }
+scheduleTodayDate();
+showExtraUploads();
 addEventListener("hashchange",show); show();
 </script>
 </body>
