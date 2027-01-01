@@ -3,310 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GHS Sehr | Government High School Sehr</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap">
+<title>GHS Sehr Notes | Government High School Sehr</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Nastaliq+Urdu:wght@500&family=Cinzel:wght@700;900&display=swap">
 <style>
-  :root {
-    --green: #0a3d2e;
-    --green-dark: #062820;
-    --gold: #c9a227;
-    --gold-light: #e8c547;
-    --cream: #f8f4e8;
-    --text: #1a2e24;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: system-ui, sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    line-height: 1.6;
-  }
-
-  header {
-    background: linear-gradient(180deg, var(--green) 0%, var(--green-dark) 100%);
-    color: #fff;
-    text-align: center;
-    padding: 28px 16px 20px;
-    border-bottom: 5px solid var(--gold);
-  }
-
-  header svg {
-    width: 160px;
-    height: 160px;
-  }
-
-  h1 {
-    font-family: Cinzel, Georgia, serif;
-    margin: 10px 0 0;
-    font-size: 1.65rem;
-  }
-
-  header p {
-    margin: 4px 0 0;
-    color: var(--gold-light);
-    font-size: 0.95rem;
-  }
-
-  /* ===== TABS ===== */
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    background: var(--green-dark);
-    padding: 6px;
-    gap: 4px;
-  }
-
-  .tab-btn {
-    background: transparent;
-    border: none;
-    color: #e0e0e0;
-    padding: 11px 16px;
-    font: inherit;
-    cursor: pointer;
-    border-radius: 6px;
-    transition: 0.2s;
-  }
-
-  .tab-btn:hover {
-    background: rgba(255,255,255,0.1);
-    color: #fff;
-  }
-
-  .tab-btn.active {
-    background: var(--gold);
-    color: var(--green-dark);
-    font-weight: 600;
-  }
-
-  main {
-    max-width: 760px;
-    margin: 24px auto;
-    padding: 0 16px;
-  }
-
-  .tab-content {
-    display: none;
-    background: #fff;
-    border: 1px solid #e6dcc0;
-    border-radius: 12px;
-    padding: 22px 24px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-  }
-
-  .tab-content.active {
-    display: block;
-    animation: fadeIn 0.3s ease;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  h2 {
-    font-family: Cinzel, Georgia, serif;
-    color: var(--green);
-    border-bottom: 3px solid var(--gold);
-    font-size: 1.3rem;
-    padding-bottom: 6px;
-    margin-bottom: 16px;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  td, th {
-    border-bottom: 1px solid #e8dfc2;
-    padding: 10px 6px;
-    text-align: left;
-  }
-
-  ul { padding-left: 20px; }
-  li { margin: 8px 0; }
-
-  a { color: var(--green); font-weight: 500; }
-
-  footer {
-    text-align: center;
-    padding: 18px;
-    background: var(--green);
-    color: #fff;
-    margin-top: 40px;
-    font-size: 0.95rem;
-  }
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f1;color:#1c1c1a;font-family:Inter,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:720px;margin:auto;padding:16px}
+header{display:flex;align-items:center;gap:12px}
+header a{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font-weight:800;font-size:1.15rem}
+header .crest{width:52px;height:52px;font-family:Cinzel,serif}
+.crumb{background:#fff;border:1px solid #e6e3da;border-radius:18px;padding:12px 16px;margin:16px 0}
+.crumb a{color:#0d4a34;font-weight:600}
+h1{font-size:1.9rem;margin:20px 0 4px;line-height:1.2}
+.sub{color:#6b6a64;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:#fff;border:1px solid #e6e3da;border-radius:24px;padding:18px 8px;text-align:center;text-decoration:none;color:inherit;box-shadow:0 2px 6px #0000000d}
+.icon{width:76px;height:76px;margin:auto;border-radius:22px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;font-weight:800}
+.ur{font-family:"Noto Nastaliq Urdu",serif;font-size:1.4rem;line-height:2.4}
+.card b{display:block}
+.card small{color:#6b6a64}
+section{background:#fff;border:1px solid #e6e3da;border-radius:20px;padding:4px 18px 12px;margin:18px 0;overflow-wrap:anywhere}
+h2{font-size:1.15rem;color:#0d4a34}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 4px;border-bottom:1px solid #e6e3da}
+.file{display:block;background:#fff;border:1px solid #e6e3da;border-radius:16px;padding:16px;margin:10px 0;color:#0d4a34;font-weight:600;text-decoration:none}
+footer{text-align:center;color:#6b6a64;padding:24px}
 </style>
 </head>
 <body>
-
-<header>
-<svg viewBox="0 0 1000 1000" role="img" aria-label="GHS Sehr school crest">
+<div class="wrap">
+<header><a href="#"><svg class="crest" viewBox="0 0 1000 1000" role="img" aria-label="GHS Sehr school crest">
 <defs>
 <path id="topArc" d="M 115 500 A 385 385 0 0 1 885 500"/>
 <path id="bottomArc" d="M 74 500 A 426 426 0 0 0 926 500"/>
 </defs>
-<circle cx="500" cy="500" r="490" fill="#c9a227"/>
-<circle cx="500" cy="500" r="476" fill="#0a3d2e"/>
-<circle cx="500" cy="500" r="352" fill="#c9a227"/>
-<circle cx="500" cy="500" r="340" fill="#f8f4e8"/>
+<circle cx="500" cy="500" r="490" fill="#d4a73c"/>
+<circle cx="500" cy="500" r="476" fill="#0d4a34"/>
+<circle cx="500" cy="500" r="352" fill="#d4a73c"/>
+<circle cx="500" cy="500" r="340" fill="#fdfaf0"/>
 <text font-size="50" font-weight="700" fill="#fff" letter-spacing="3" text-anchor="middle"><textPath href="#topArc" startOffset="50%">GOVERNMENT HIGH SCHOOL</textPath></text>
-<text font-size="80" font-weight="900" fill="#e8c547" letter-spacing="14" text-anchor="middle"><textPath href="#bottomArc" startOffset="50%">SEHR</textPath></text>
-<path d="M97 474L104 492L123 493L108 505L113 524L97 513L81 524L86 505L71 493L90 492ZM903 474L910 492L929 493L914 505L919 524L903 513L887 524L892 505L877 493L896 492Z" fill="#e8c547"/>
-<path d="M500 345V230M444 356L403 259M556 356L597 259M397 387L323 312M603 387L677 312M366 435L268 395M634 435L732 395" stroke="#c9a227" stroke-width="12" stroke-linecap="round"/>
-<path d="M382 500A118 118 0 0 1 618 500Z" fill="#d4a73c"/>
-<path d="M250 520V650C340 625 440 628 500 668C560 628 660 625 750 650V520H730V625C650 610 560 615 500 648C440 615 350 610 270 625V520Z" fill="#0a3d2e"/>
-<path d="M500 512C440 472 350 470 270 494V625C350 601 440 605 500 648ZM500 512C560 472 650 470 730 494V625C650 601 560 605 500 648Z" fill="#fff" stroke="#0a3d2e" stroke-width="8" stroke-linejoin="round"/>
+<text font-size="80" font-weight="900" fill="#f1cc6b" letter-spacing="14" text-anchor="middle"><textPath href="#bottomArc" startOffset="50%">SEHR</textPath></text>
+<path d="M97 474L104 492L123 493L108 505L113 524L97 513L81 524L86 505L71 493L90 492ZM903 474L910 492L929 493L914 505L919 524L903 513L887 524L892 505L877 493L896 492Z" fill="#f1cc6b"/>
+<path d="M500 345V230M444 356L403 259M556 356L597 259M397 387L323 312M603 387L677 312M366 435L268 395M634 435L732 395" stroke="#d4a73c" stroke-width="12" stroke-linecap="round"/>
+<path d="M382 500A118 118 0 0 1 618 500Z" fill="#e8b63f"/>
+<path d="M250 520V650C340 625 440 628 500 668C560 628 660 625 750 650V520H730V625C650 610 560 615 500 648C440 615 350 610 270 625V520Z" fill="#0d4a34"/>
+<path d="M500 512C440 472 350 470 270 494V625C350 601 440 605 500 648ZM500 512C560 472 650 470 730 494V625C650 601 560 605 500 648Z" fill="#fff" stroke="#0d4a34" stroke-width="8" stroke-linejoin="round"/>
 <path d="M302 520C355 508 420 512 468 534M302 548C355 536 420 540 468 562M302 576C355 564 420 568 468 590M698 520C645 508 580 512 532 534M698 548C645 536 580 540 532 562M698 576C645 564 580 568 532 590" fill="none" stroke="#9a9482" stroke-width="5" stroke-linecap="round"/>
-<path d="M285 682H715L695 710L715 738H285L305 710Z" fill="#0a3d2e" stroke="#c9a227" stroke-width="5"/>
+<path d="M285 682H715L695 710L715 738H285L305 710Z" fill="#0d4a34" stroke="#d4a73c" stroke-width="5"/>
 <text x="500" y="720" font-size="27" font-weight="700" fill="#fff" text-anchor="middle" textLength="348" lengthAdjust="spacingAndGlyphs">KNOWLEDGE IS LIGHT</text>
-</svg>
-<h1>Government High School Sehr</h1>
-<p>Knowledge is Light</p>
-</header>
-
-<!-- TABS -->
-<div class="tabs">
-  <button class="tab-btn active" onclick="openTab(event, 'notices')">Notices</button>
-  <button class="tab-btn" onclick="openTab(event, 'about')">About</button>
-  <button class="tab-btn" onclick="openTab(event, 'classes')">Classes</button>
-  <button class="tab-btn" onclick="openTab(event, 'staff')">Staff</button>
-  <button class="tab-btn" onclick="openTab(event, 'study')">Study Notes</button>
-  <button class="tab-btn" onclick="openTab(event, 'contact')">Contact</button>
-</div>
-
-<main>
-
-  <div id="notices" class="tab-content active">
-    <h2>Notice Board</h2>
-    <ul>
-      <li><strong>01 January 2027:</strong> Welcome 🙂</li>
-    </ul>
-  </div>
-
-  <div id="about" class="tab-content">
-    <h2>About Our School</h2>
-    <p>Government High School Sehr is located in village Sehr, Tehsil Kahuta, District Rawalpindi. The school was established in 1927.</p>
-    <p><strong>Headmaster's message:</strong> Knowledge is power.</p>
-  </div>
-
-  <div id="classes" class="tab-content">
-    <h2>Classes and Timings</h2>
-    <p><strong>Classes:</strong> ECCE to 10th</p>
-    <p><strong>School timing:</strong> 8:40 to 1:30</p>
-    <p><strong>Admissions:</strong> Admissions are open.</p>
-  </div>
-
-  <div id="staff" class="tab-content">
-    <h2>Our Teachers</h2>
-    <table><th>Designation</th>
-      <tr><th>Name<</th></tr>
-      <tr><td>Muhammad Bashir Ahmed</td><td>Headmaster</td></tr>
-    </table>
-  </div>
-
-  <div id="study" class="tab-content">
-    <h2>Study Notes</h2>  
-
-    <div class="study-classes">
-  <a class="class-card class-9" href="class-9.html">
-    <span class="icon">9</span>
-    <span class="text">Class 9</span>
-  </a>
-
-  <a class="class-card class-10" href="class-10.html">
-    <span class="icon">10</span>
-    <span class="text">Class 10</span>
-  </a>
-    </div>
-    <!doctype html>
-<html>
-<head>
-  <meta charset="utf-8" />
-  <title>Class 9 - Study Notes</title>
-</head>
-<body>
-  <h1>Class 9 - Study Notes</h1>
-
-  <ul>
-    <li><a href="English%209th%20important%20past%20papers%20objective%20.pdf">English 9th Important Past Papers (Objective)</a></li>
-    <!-- add more class 9 links here -->
-  </ul>
-</body>
-</html>
-    <!doctype html>
-<html>
-<head>
-  <meta charset="utf-8" />
-  <title>Class 10 - Study Notes</title>
-</head>
-<body>
-  <h1>Class 10 - Study Notes</h1>
-
-  <ul>
-    <li><a href="10th%20Class%20Chemistry%20Chapter%2014%20-%20English%20Medium.pdf">10th Class Chemistry Chapter 14 (English Medium)</a></li>
-    <!-- add more class 10 links here -->
-  </ul>
-</body>
-</html>
-    <a class="btn-download" href="notes/english-9.pdf" target="_blank" rel="noopener">
-  View / Download
-</a>
-
+</svg><span>GHS Sehr Notes</span></a></header>
+<main id="app"></main>
+<div id="home-info"><section id="notices">
+<h2>Notice Board</h2>
+<!-- New notice: copy one <li> line and paste it above -->
 <ul>
-  <li><a href="math-mock-test-ch11.pdf">Math Mock Test - Chapter 11</a></li>
-  <li><a href="10th Class Chemistry Ch...">10th Class Chemistry</a></li>
-  <li><a href="Biochemistry Short Ques...">Biochemistry Short Questions</a></li>
-  <li><a href="English 9th important pa...">English 9th Important Pages</a></li>
-  <li><a href="Heat-Notes.pdf">Heat Notes</a></li>
-  <li><a href="Polymers Short Question...">Polymers Short Questions</a></li>
-  <li><a href="سوالات کے اردو جوابات.pdf">اردو کے سوالات کے جوابات</a></li>
-  <h2>Notes</h2>
-
-<ul>
-  <li>
-  <a href="Human%20Digestive%20System%20-%20Solved%20Questions.pdf" target="_blank">
-    Human Digestive System – Solved Questions (PDF)
-  </a>
-  </li>
-  
+<li><strong>01 January 2027:</strong> Welcome &#128578;</li>
 </ul>
-  
-</ul>
-        
-  </div>
-
-  <div id="contact" class="tab-content">
-    <h2>Contact</h2>
-    <p><strong>Address:</strong> VPO Sehr, Tehsil Kahuta, District Rawalpindi</p>
-    <p><strong>Phone:</strong> +92 336 1509049</p>
-    <p><strong>Email:</strong> Bashir.hashmi5@gmail.com</p>
-  </div>
-
-</main>
-
+</section><section id="about">
+<h2>About Our School</h2>
+<p>Government High School Sehr is located in village Sehr, Tehsil Kahuta, District Rawalpindi. The school was established in 1927.</p>
+<p><strong>Headmaster's message:</strong> Knowledge is power.</p>
+</section><section id="classes">
+<h2>Classes and Timings</h2>
+<p><strong>Classes:</strong> ECCE to 10th</p>
+<p><strong>School timing:</strong> 8:40 to 1:30</p>
+<p><strong>Admissions:</strong> Admissions are open.</p>
+</section><section id="staff">
+<h2>Our Teachers</h2>
+<table>
+<tr><th>Name</th><th>Subject</th></tr>
+<!-- New teacher: copy one <tr> line -->
+<tr><td>Muhammad Bashir Ahmed</td><td>Headmaster</td></tr>
+</table>
+</section><section id="contact">
+<h2>Contact</h2>
+<p><strong>Address:</strong> VPO Sehr, Tehsil Kahuta, District Rawalpindi</p>
+<p><strong>Phone:</strong> +92 336 1509049</p>
+<p><strong>Email:</strong> Bashir.hashmi5@gmail.com</p>
+</section></div>
 <footer>Government High School Sehr</footer>
-
+</div>
 <script>
-function openTab(evt, tabName) {
-  // Hide all tab contents
-  document.querySelectorAll('.tab-content').forEach(el => {
-    el.classList.remove('active');
-  });
+// ===== ADD NEW NOTES HERE =====
+// Upload the file to GitHub, then copy one line and change it.
+// class: "6" to "10". subject: phy, chem, bio, math, comp, eng, urdu, pak, quran, sci, sst, isl
+const NOTES = [
+  {class:"10", subject:"chem", title:"Chemistry Chapter 14 (English Medium)", file:"10th Class Chemistry Chapter 14 - English Medium.pdf"},
+  {class:"10", subject:"chem", title:"Biochemistry short questions", file:"Biochemistry Short Questions (English & Urdu).pdf"},
+  {class:"10", subject:"chem", title:"Polymers short questions", file:"Polymers Short Questions — Bilingual Study Guide.pdf"},
+  {class:"10", subject:"math", title:"Statistics solutions (Mock test Ch 11)", file:"math-mock-test-ch11.pdf"},
+  {class:"10", subject:"comp", title:"سوالات کے اردو جوابات", file:"سوالات کے اردو جوابات.pdf"},
+  {class:"9", subject:"eng", title:"English 9th important past papers (objective)", file:"English 9th important past papers objective .pdf"},
+  {class:"9", subject:"phy", title:"Heat and thermal expansion notes", file:"Heat-Notes.pdf"},
+  {class:"10", subject:"bio", title:"Human digestive system solved questions", file:"Human Digestive System - Solved Questions.pdf"},
+];
+// ===== END OF NOTES =====
 
-  // Remove active class from all buttons
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.classList.remove('active');
-  });
-
-  // Show the selected tab and mark button as active
-  document.getElementById(tabName).classList.add('active');
-  evt.currentTarget.classList.add('active');
+const S = {
+ phy:["Physics","فزکس","⚛","#5b55e0"], chem:["Chemistry","کیمسٹری","⚗","#11998e"],
+ bio:["Biology","بیالوجی","🧬","#1e9e4a"], math:["Mathematics","ریاضی","∑","#e2620f"],
+ comp:["Computer Science","کمپیوٹر سائنس","&lt;/&gt;","#0b85c4"], eng:["English","انگلش","A","#c92c74"],
+ urdu:["Urdu","اردو","✒","#8b39c9"], pak:["Pakistan Studies","مطالعہ پاکستان","⚑","#17803d"],
+ quran:["Tarjuma-tul-Quran","ترجمۃ القرآن","📖","#b0850f"], sci:["General Science","سائنس","⚗","#11998e"],
+ sst:["Social Studies","معاشرتی علوم","🌍","#17803d"], isl:["Islamiyat","اسلامیات","☪","#b0850f"]
+};
+const senior=["phy","chem","bio","math","comp","eng","urdu","pak","quran"];
+const junior=["sci","math","comp","eng","urdu","sst","isl","quran"];
+const CLASSES={"6":junior,"7":junior,"8":junior,"9":["phy","chem","bio","math","comp","eng","urdu","isl","pak","quran"],"10":senior};
+const count=(c,s)=>{const n=NOTES.filter(x=>x.class===c&&(!s||x.subject===s)).length;return n+(n===1?" file":" files")};
+const card=(href,color,icon,ur,name,small)=>`<a class="card" href="${href}"><div class="icon" style="background:${color}">${icon}</div><div class="ur" lang="ur" dir="rtl">${ur}</div><b>${name}</b><small>${small}</small></a>`;
+function show(){
+  const [c,s]=location.hash.slice(1).split("-");
+  const app=document.getElementById("app"), ok=Object.hasOwn(CLASSES,c);
+  document.getElementById("home-info").hidden=ok;
+  if(!ok){
+    app.innerHTML=`<h1>Study Notes</h1><p class="sub">Choose your class.</p><div class="grid">`+
+      Object.keys(CLASSES).map(k=>card("#"+k,"#0d4a34",k,"جماعت "+k,"Class "+k,count(k))).join("")+`</div>`;
+  } else if(!CLASSES[c].includes(s)){
+    app.innerHTML=`<div class="crumb"><a href="#">Home</a> › Class ${c}</div><h1>Class ${c} Notes</h1><p class="sub">Choose your subject.</p><div class="grid">`+
+      CLASSES[c].map(k=>card(`#${c}-${k}`,S[k][3],S[k][2],S[k][1],S[k][0],count(c,k))).join("")+`</div>`;
+  } else {
+    const list=NOTES.filter(x=>x.class===c&&x.subject===s);
+    app.innerHTML=`<div class="crumb"><a href="#">Home</a> › <a href="#${c}">Class ${c}</a> › ${S[s][0]}</div><h1>${S[s][0]}</h1>`+
+      (list.length?list.map(x=>`<a class="file" href="${encodeURI(x.file)}">${x.title}</a>`).join(""):`<p class="sub">No notes uploaded yet.</p>`);
+  }
+  scrollTo(0,0);
 }
+addEventListener("hashchange",show); show();
 </script>
-
 </body>
 </html>
