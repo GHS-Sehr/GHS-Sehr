@@ -26,7 +26,10 @@ h1{font-size:1.9rem;margin:20px 0 4px;line-height:1.2}
 section{background:#fff;border:1px solid #e6e3da;border-radius:20px;padding:4px 18px 12px;margin:18px 0;overflow-wrap:anywhere}
 h2{font-size:1.15rem;color:#0d4a34}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 4px;border-bottom:1px solid #e6e3da}
-.file{display:block;background:#fff;border:1px solid #e6e3da;border-radius:16px;padding:16px;margin:10px 0;color:#0d4a34;font-weight:600;text-decoration:none}
+.file{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #e6e3da;border-radius:16px;padding:16px;margin:10px 0}
+.file-title{color:#0d4a34;font-weight:600;text-decoration:none}
+.download{flex:none;padding:8px 14px;border-radius:10px;background:#0d4a34;color:#fff;font-weight:600;text-decoration:none}
+.download:hover,.download:focus-visible{background:#083825}
 footer{text-align:center;color:#6b6a64;padding:24px}
 </style>
 </head>
@@ -126,7 +129,7 @@ function show(){
   } else {
     const list=NOTES.filter(x=>x.class===c&&x.subject===s);
     app.innerHTML=`<div class="crumb"><a href="#">Home</a> › <a href="#${c}">Class ${c}</a> › ${S[s][0]}</div><h1>${S[s][0]}</h1>`+
-      (list.length?list.map(x=>`<a class="file" href="${encodeURI(x.file)}">${x.title}</a>`).join(""):`<p class="sub">No notes uploaded yet.</p>`);
+      (list.length?list.map(x=>`<div class="file"><a class="file-title" href="${encodeURI(x.file)}">${x.title}</a><a class="download" href="${encodeURI(x.file)}" download>Download</a></div>`).join(""):`<p class="sub">No notes uploaded yet.</p>`);
   }
   scrollTo(0,0);
 }
